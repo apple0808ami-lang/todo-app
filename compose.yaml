@@ -1,0 +1,15 @@
+services: # docker composeで起動するサービスの定義（今回はPostgreSQLを立ち上げてDB）
+  db:
+    image: postgres:17
+    container_name: todo-db
+    ports: # 自分のPCとDockerコンテナの通信経路を設定(5432はPostgraSQLで通常使われる番号)
+      - "127.0.0.1:5432:5432"
+    environment: # PostgreSQLの初期設定に必要な情報(以下の表示にすることで、.envファイルから値を読み取れる)
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes: # DBに保存したデータを永続化する設定
+  postgres_data:
